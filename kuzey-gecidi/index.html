@@ -27,19 +27,21 @@ const canvas = document.querySelector('#unity-canvas');
 const statusText = document.querySelector('#status');
 const progress = document.querySelector('#progress');
 const build = 'Build/';
+const version = '0.2.0';
+const release = '?v=' + encodeURIComponent(version);
 const config = {
-  dataUrl: build + 'Web.data.unityweb',
-  frameworkUrl: build + 'Web.framework.js.unityweb',
-  codeUrl: build + 'Web.wasm.unityweb',
+  dataUrl: build + 'Web.data.unityweb' + release,
+  frameworkUrl: build + 'Web.framework.js.unityweb' + release,
+  codeUrl: build + 'Web.wasm.unityweb' + release,
   streamingAssetsUrl: 'StreamingAssets',
   companyName: 'HG Games',
   productName: 'Kuzey Geçidi',
-  productVersion: '0.1.0',
+  productVersion: version,
   devicePixelRatio: Math.min(1.75, window.devicePixelRatio || 1),
   showBanner: (message,type) => { if (type === 'error') statusText.textContent = String(message); }
 };
 const loader = document.createElement('script');
-loader.src = build + 'Web.loader.js';
+loader.src = build + 'Web.loader.js' + release;
 loader.onerror = () => { statusText.textContent = 'Oyun dosyası yüklenemedi. Sayfayı yenileyin.'; };
 loader.onload = () => createUnityInstance(canvas,config,value => {
   progress.value=value;
