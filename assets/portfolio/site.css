@@ -1,0 +1,245 @@
+:root {
+  color-scheme: light;
+  --canvas: #e8ebe3;
+  --paper: #faf9f6;
+  --ink: #242721;
+  --muted: #575c54;
+  --accent: #2b5d4c;
+  --rule: #d9d9ce;
+  --frame: #c2c4b7;
+  --serif: Georgia, "Times New Roman", serif;
+
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.page {
+  width: min(100% - 48px, 916px);
+  margin: clamp(20px, 3.3vw, 48px) auto;
+  padding: clamp(34px, 4.4vw, 54px) clamp(24px, 5vw, 47px) 36px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.intro {
+  display: grid;
+  grid-template:
+    "name portrait" auto
+    "copy portrait" 1fr
+    / minmax(0, 1fr) 136px;
+  align-items: start;
+  column-gap: 42px;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  grid-area: name;
+  font-size: clamp(2.6rem, 6.3vw, 4.125rem);
+  letter-spacing: -0.045em;
+}
+
+.portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 1px solid var(--frame);
+  border-radius: 5px;
+  background: #fffefa;
+}
+
+.intro-copy {
+  grid-area: copy;
+  margin-top: 16px;
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.intro-copy p {
+  font-size: 1.0625rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 19px;
+}
+
+.profile-link {
+  --button-background: #fffefa;
+  --button-hover: #eeeee7;
+  --button-text: var(--ink);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 11px;
+  border: 1px solid var(--frame);
+  border-radius: 5px;
+  background: var(--button-background);
+  color: var(--button-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.profile-link:hover {
+  background: var(--button-hover);
+  color: var(--button-text);
+}
+
+.profile-link--github,
+.profile-link--linkedin {
+  --button-text: #fff;
+
+  border-color: transparent;
+}
+
+.profile-link--github {
+  --button-background: #24292f;
+  --button-hover: #3b424a;
+}
+
+.profile-link--linkedin {
+  --button-background: #0a66c2;
+  --button-hover: #004182;
+}
+
+.games {
+  margin-top: clamp(52px, 8vw, 84px);
+}
+
+h2 {
+  margin-bottom: 15px;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+}
+
+.project-list {
+  border: 1px solid var(--frame);
+  border-radius: 6px;
+  background: #fffefa;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 216px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 17px;
+}
+
+.project + .project {
+  border-top: 1px solid var(--rule);
+}
+
+.project h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.016em;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--frame);
+  border-radius: 4px;
+}
+
+.project-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.project-description {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.project-status {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.footer {
+  padding-top: 20px;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 620px) {
+  .page {
+    width: calc(100% - 20px);
+    margin-block: 10px;
+    padding: 32px 13px 26px;
+  }
+
+  .intro {
+    grid-template:
+      "name portrait" auto
+      "copy copy" auto
+      / minmax(0, 1fr) 74px;
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8.6vw, 2.8rem);
+  }
+
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .project-image {
+    max-width: 360px;
+  }
+}

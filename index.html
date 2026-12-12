@@ -1,91 +1,68 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-<style>
-html {
-    background-color: #8A81FF;
-}
-body {
-    background-color: #8A81FF;
-}
-.center {
-  text-align: center;
-}
-.text {
-  text-align: center;
-  font-size: 36px;
-  font-family:Copperplate,fantasy;
-  color: #E64595;
-  text-shadow: 3px 3px #09006F;
-}
-
-.custom-shape-divider-bottom-1626989355 {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    transform: rotate(180deg);
-}
-
-.custom-shape-divider-bottom-1626989355 svg {
-    position: relative;
-    display: block;
-    width: calc(137% + 1.3px);
-    height: 438px;
-}
-
-.custom-shape-divider-bottom-1626989355 .shape-fill {
-    fill: #E64595;
-}
-
-
-.banner-sm {
-  width: 32%;
-  margin: auto;
-  padding-left: 80px;
-  padding-right: 80px;
-}
-
-.banner-lg {
-  width: 65%;
-}
-
-.banner {
-    display: inline-block;
-	text-align: center;
-    height: 100px;
-    padding: 10px; margin: 50;
-}
-.solid 
-{
-	outline-color: #0d0b29;
-	outline-style: solid;
-	box-shadow: 5px 10px #010105;
-}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hüseyin Göktaş</title>
+  <meta name="description" content="Hüseyin Göktaş, programmer and Unity game developer behind H.G. Games.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/portfolio/site.css">
 </head>
 <body>
+  <main class="page">
+    <header class="intro">
+      <h1>Hüseyin Göktaş</h1>
+      <img class="portrait" src="assets/portfolio/huseyin-goktas.webp" width="320" height="320" alt="Portrait of Hüseyin Göktaş">
+      <div class="intro-copy">
+        <p>I make games with C# and Unity.</p>
+        <nav class="profile-links" aria-label="Profiles and contact">
+          <a class="profile-link profile-link--github" href="https://github.com/pursey">
+            <img src="assets/portfolio/github-mark.svg" width="16" height="16" alt="">
+            GitHub
+          </a>
+          <a class="profile-link profile-link--linkedin" href="https://tr.linkedin.com/in/huseyin-goktas">
+            <img src="assets/portfolio/linkedin-mark.svg" width="16" height="16" alt="">
+            LinkedIn
+          </a>
+          <a class="profile-link" href="mailto:hg.games.dev@gmail.com">Email</a>
+        </nav>
+      </div>
+    </header>
 
-<div class="center">
-<img src="pp.png" width="300" height="300">
-</div>
-<div class="text">
-Checkout my games:
-</div>
-<p>
-<div style="text-align: center;">
-   <div class="banner banner-sm"><a href="https://play.google.com/store/apps/details?id=com.hggames.epicbridgebuilder"><img class="solid" style="height: 300px;" src="epic_bridge_builder.png" alt="Epic bridge builder"></a></div>
-   <div class="banner banner-sm"><a href="https://play.google.com/store/apps/details?id=com.hggames.epicbubbleshooter"><img class="solid" style="height: 300px;" src="epic_bubble_shooter.png" alt="Epic bubble shooter"></a></div>
-</div>
+    <section class="games" aria-labelledby="games-title">
+      <h2 id="games-title">Games</h2>
+      <div class="project-list">
+        <article class="project">
+          <img class="project-image" src="assets/portfolio/march-of-blades.webp" width="896" height="438" alt="">
+          <div>
+            <h3>March of Blades</h3>
+            <p class="project-meta project-status">Coming soon</p>
+          </div>
+        </article>
 
-<div class="custom-shape-divider-bottom-1626989355">
-    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-    </svg>
-</div>
+        <article class="project">
+          <img class="project-image" src="assets/portfolio/epic-bridge-builder.webp" width="896" height="438" alt="">
+          <div>
+            <h3>Epic Bridge Builder</h3>
+            <p class="project-meta">Android <span aria-hidden="true">·</span> Temporarily unavailable</p>
+            <p class="project-description">Build a bridge within budget, then drive vehicles across it to see where the structure holds and where it buckles.</p>
+          </div>
+        </article>
 
+        <article class="project">
+          <img class="project-image" src="assets/portfolio/epic-bubble-shooter.webp" width="896" height="438" alt="">
+          <div>
+            <h3>Epic Bubble Shooter</h3>
+            <p class="project-meta">Android <span aria-hidden="true">·</span> Temporarily unavailable</p>
+            <p class="project-description">A bubble shooter set in space. Match three bubbles to clear a path and rescue the spaceship crew.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="https://github.com/pursey/MyWebsite">Site source <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
 </body>
 </html>
