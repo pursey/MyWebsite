@@ -292,6 +292,10 @@ h2 {
     font-size: clamp(1.5rem, 7.2vw, 2.8rem);
   }
 
+  .profile-link {
+    padding-inline: 8px;
+  }
+
   .project {
     grid-template-columns: minmax(0, 1fr);
     gap: 13px;
