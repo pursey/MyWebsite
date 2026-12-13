@@ -1,18 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hüseyin Göktaş</title>
   <meta name="description" content="Hüseyin Göktaş, programmer and Unity game developer behind H.G. Games.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/portfolio/site.css">
+  <script>
+    // Apply the saved choice before the first paint.
+    try {
+      if (document.cookie.split(/;\s*/).includes("theme=light")) {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {
+      // Cookies may be blocked. The page still starts in dark mode.
+    }
+  </script>
+  <link rel="stylesheet" href="assets/portfolio/site.css?v=2">
 </head>
 <body>
   <main class="page">
     <header class="intro">
       <h1>Hüseyin Göktaş</h1>
       <img class="portrait" src="assets/portfolio/huseyin-goktas.webp" width="320" height="320" alt="Portrait of Hüseyin Göktaş">
+      <button class="theme-toggle" type="button" hidden>
+        <svg class="sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+        <svg class="moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+        <span class="light-label">Light mode</span>
+        <span class="dark-label">Dark mode</span>
+      </button>
       <div class="intro-copy">
         <p>I make games with C# and Unity.</p>
         <nav class="profile-links" aria-label="Profiles and contact">
@@ -33,19 +54,25 @@
       <h2 id="games-title">Games</h2>
       <div class="project-list">
         <article class="project">
-          <img class="project-image" src="assets/portfolio/march-of-blades.webp" width="896" height="438" alt="">
+          <img class="project-image" src="assets/portfolio/epic-bridge-builder.webp" width="896" height="438" alt="">
           <div>
-            <h3>March of Blades</h3>
-            <p class="project-meta project-status">Coming soon</p>
+            <h3>Epic Bridge Builder</h3>
+            <p class="project-meta project-status">Available on Android</p>
+            <p class="project-description">Build a bridge within budget, then drive vehicles across it to see where the structure holds and where it buckles.</p>
+            <a class="store-link" href="https://play.google.com/store/apps/details?id=com.hggames.epicbridgebuilder">
+              Get it on Google Play
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 13 13 3M4 3h9v9"/>
+              </svg>
+            </a>
           </div>
         </article>
 
         <article class="project">
-          <img class="project-image" src="assets/portfolio/epic-bridge-builder.webp" width="896" height="438" alt="">
+          <img class="project-image" src="assets/portfolio/march-of-blades.webp" width="896" height="438" alt="">
           <div>
-            <h3>Epic Bridge Builder</h3>
-            <p class="project-meta">Android <span aria-hidden="true">·</span> Temporarily unavailable</p>
-            <p class="project-description">Build a bridge within budget, then drive vehicles across it to see where the structure holds and where it buckles.</p>
+            <h3>March of Blades</h3>
+            <p class="project-meta project-status">Coming soon</p>
           </div>
         </article>
 
@@ -64,5 +91,20 @@
       <p>© 2026 Hüseyin Göktaş</p>
     </footer>
   </main>
+  <script>
+    const themeButton = document.querySelector(".theme-toggle");
+    themeButton.hidden = false;
+    themeButton.addEventListener("click", () => {
+      const root = document.documentElement;
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = theme;
+      try {
+        const secure = location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = `theme=${theme}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+      } catch {
+        // Keep the chosen theme for this page even when storage is disabled.
+      }
+    });
+  </script>
 </body>
 </html>
