@@ -124,8 +124,7 @@ h1 {
 }
 
 .profile-link,
-.theme-toggle:not([hidden]),
-.store-link {
+.theme-toggle:not([hidden]) {
   --button-background: var(--surface);
   --button-hover: var(--hover);
   --button-text: var(--ink);
@@ -146,8 +145,7 @@ h1 {
 }
 
 .profile-link:hover,
-.theme-toggle:hover,
-.store-link:hover {
+.theme-toggle:hover {
   background: var(--button-hover);
   color: var(--button-text);
 }
@@ -164,11 +162,15 @@ h1 {
 }
 
 .store-link {
-  --button-background: var(--accent);
-  --button-hover: var(--ink);
-  --button-text: var(--paper);
-  margin-top: 13px;
-  border-color: transparent;
+  display: block;
+  width: min(100%, 160px);
+  margin-top: 8px;
+}
+
+.store-link img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .profile-link--github,
@@ -300,5 +302,12 @@ h2 {
     grid-template-columns: minmax(0, 1fr);
     gap: 13px;
     padding: 14px;
+  }
+}
+
+@media (max-width: 350px) {
+  .profile-link {
+    gap: 5px;
+    padding-inline: 5px;
   }
 }
